@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nettoyage d'Immeubles et Copropriétés | Imacou Propreté</title>
+    <meta name="description" content="Nettoyage d'immeubles et copropriétés à Marseille par Imacou Service Propreté. Entretien des parties communes, halls, escaliers et ascenseurs. Devis gratuit.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; color: #333; line-height: 1.6; }
+        .btn-gold {
+            display: inline-block;
+            background: #C5A059;
+            color: #fff !important;
+            font-weight: 600;
+            padding: 15px 35px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: 0.3s ease;
+            text-align: center;
+            border: none;
+            font-size: 1.05rem;
+        }
+
+        .btn-gold:hover { background: #ab864c; }
+
+        .page-hero { position: relative; min-height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; background: #262c36; }
+        .page-hero::before { content: ''; position: absolute; inset: 0; background: url('img/immeuble.webp') center/cover; opacity: 0.5; z-index: 0; }
+        .page-hero-content { position: relative; z-index: 1; max-width: 900px; padding: 4rem 2rem; }
+        .page-hero-content h1 { font-size: 2.8rem; color: #fff; line-height: 1.3; margin-bottom: 1.5rem; font-weight: 700; }
+        .page-hero-content p { font-size: 1.15rem; color: rgba(255, 255, 255, 0.9); line-height: 1.7; max-width: 800px; margin: 0 auto 2.5rem; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+        .section-padding { padding: 5rem 0; }
+        .bg-light { background-color: #FAFAFA; }
+        .section-title { text-align: center; font-size: 2.2rem; color: #222; margin-bottom: 4rem; font-weight: 700; }
+
+        /* HEADER FIX */
+        .fixed-header-sim {
+            background: #fff;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        /* EXPERTISE: 2 Columns Checklist */
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 4rem;
+            row-gap: 3rem;
+        }
+        .expertise-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        .check-icon {
+            color: #C5A059;
+            font-size: 1.5rem;
+            line-height: 1;
+            font-weight: 700;
+            padding-top: 0.2rem;
+        }
+        .expertise-item h3 {
+            font-size: 1.15rem;
+            color: #222;
+            margin: 0 0 0.5rem 0;
+            font-weight: 700;
+        }
+        .expertise-item p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* MATERIEL BANNER */
+        .mat-banner {
+            background: #FAFAFA;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            text-align: center;
+            border-radius: 8px;
+        }
+        .mat-banner h4 {
+            color: #C5A059;
+            font-size: 1.25rem;
+            margin: 0 0 1rem 0;
+            font-weight: 600;
+        }
+        .mat-banner p {
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* ENGAGEMENT QUALITE */
+        .engagement-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .eng-card {
+            background: #fff;
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            text-align: center;
+        }
+        .eng-card h4 {
+            color: #C5A059;
+            font-size: 1.15rem;
+            margin: 0 0 1.5rem 0;
+            font-weight: 600;
+        }
+        .eng-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* GALERIE STANDARD QUALITE */
+        .galerie-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .galerie-img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            display: block;
+        }
+
+        /* AUTRES SERVICES */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            justify-content: center;
+        }
+        .services-grid > article:nth-child(4),
+        .services-grid > article:nth-child(5) {
+            transform: translateX(50%);
+        }
+        @media (max-width: 992px) {
+            .services-grid > article:nth-child(4),
+            .services-grid > article:nth-child(5) {
+                transform: none;
+            }
+        }
+        .service-card {
+            background: #fff;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+        .service-card .img-placeholder {
+            height: 180px;
+            background: #FAFAFA;
+            border-bottom: 2px solid #C5A059;
+        }
+        .service-card-content {
+            padding: 2rem 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .service-card h3 {
+            font-size: 1.1rem;
+            color: #222;
+            margin: 0 0 1rem 0;
+        }
+        .service-card p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+        .service-link {
+            color: #C5A059;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+
+        /* FAQ */
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        details { background: #fff; padding: 1.25rem 1.5rem; margin-bottom: 1rem; border-radius: 4px; border: 1px solid #eee; cursor: pointer; }
+        summary { font-weight: 600; font-size: 1.05rem; color: #333; list-style: none; position: relative; padding-right: 1.5rem; }
+        summary::after { content: '+'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: #C5A059; font-size: 1.5rem; font-weight: 300; }
+        details[open] summary::after { content: '-'; }
+        details p { margin-top: 1rem; color: #666; line-height: 1.6; font-size: 0.95rem; }
+
+        /* CONTACT FORM */
+        .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; background: #fff; padding: 3rem; border-radius: 8px; box-shadow: 0 4px 25px rgba(0,0,0,0.03); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: #333; font-size: 0.9rem; }
+        .form-group input, .form-group select { width: 100%; padding: 0.8rem 1rem; border: 1px solid #e0e0e0; border-radius: 4px; font-family: inherit; font-size: 0.95rem; background: #fafafa; }
+        
+        @media (max-width: 992px) {
+            .expertise-grid, .engagement-grid, .galerie-grid, .services-grid, .contact-layout { grid-template-columns: 1fr; }
+            .services-grid > article { transform: none !important; }
+        }
+        
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CleaningService",
+      "name": "Imacou Service Propreté",
+      "description": "Entretien des parties communes et copropriétés à Marseille. Nettoyage halls, escaliers, ascenseurs. Tarifs compétitifs et qualité premium.",
+      "image": "https://www.imacou-nettoyage.fr/img/logo.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "412 Boulevard National",
+        "addressLocality": "Marseille",
+        "postalCode": "13003",
+        "addressCountry": "FR"
+      },
+      "telephone": "0749039570",
+      "priceRange": "€€",
+      "url": "https://www.imacou-nettoyage.fr/nettoyage-immeuble-copropriete-marseille.html",
+      "areaServed": ["Marseille", "Aix-en-Provence", "Aubagne", "Vitrolles"]
+    }
+    </script>
+    <link rel="canonical" href="https://www.imacou-nettoyage.fr/nettoyage-immeuble-copropriete-marseille.html">
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo"><img src="img/logo.png" alt="Imacou Service Propreté" style="height: 75px; width: auto;"></a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="nos-services.html">Nos Services</a></li>
+                <li><a href="zones-intervention.html">Zones d'intervention</a></li>
+                
+                <li><a href="a-propos.html">À propos</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        
+
+        <section class="page-hero">
+            <div class="page-hero-content">
+                <h1>Société de Nettoyage d'Immeuble et Copropriété</h1>
+                <p>Entreprise de nettoyage  spécialisée dans l'entretien des parties communes, nous assurons la propreté et la gestion logistique de vos résidences.</p>
+                <a href="contact.html" class="btn-gold">Demander une remise en état</a>
+            </div>
+        </section>
+
+        <!-- EXPERTISE -->
+        <section class="section-padding container">
+            <h2 class="section-title">Notre Expertise Technique</h2>
+            <div class="expertise-grid">
+                
+            <div class="expertise-item">
+                <span class="check-icon">✓</span>
+                <div>
+                    <h3>Entretien des halls et paliers</h3>
+                    <p>Balayage, lavage soigné et dépoussiérage des boîtes aux lettres.</p>
+                </div>
+            </div>
+            <div class="expertise-item">
+                <span class="check-icon">✓</span>
+                <div>
+                    <h3>Nettoyage des escaliers et ascenseurs</h3>
+                    <p>Lavage des marches, rampes et entretien spécifique des cabines et cuivres d'ascenseur.</p>
+                </div>
+            </div>
+            <div class="expertise-item">
+                <span class="check-icon">✓</span>
+                <div>
+                    <h3>Gestion logistique des poubelles</h3>
+                    <p>Sortie et rentrée des containers au rythme des collectes de la métropole.</p>
+                </div>
+            </div>
+            <div class="expertise-item">
+                <span class="check-icon">✓</span>
+                <div>
+                    <h3>Désinfection des locaux poubelles</h3>
+                    <p>Lavage à haute pression et neutralisation des mauvaises odeurs des bacs.</p>
+                </div>
+            </div>
+            <div class="expertise-item">
+                <span class="check-icon">✓</span>
+                <div>
+                    <h3>Relamping des parties communes</h3>
+                    <p>Remplacement réactif des ampoules et néons défectueux.</p>
+                </div>
+            </div>
+            <div class="expertise-item">
+                <span class="check-icon">✓</span>
+                <div>
+                    <h3>Entretien de la vitrerie et des abords</h3>
+                    <p>Nettoyage des portes vitrées d'entrée, miroirs et balayage des accès extérieurs.</p>
+                </div>
+            </div>
+            </div>
+            
+            
+        </section>
+
+        <!-- ENGAGEMENT -->
+        <section class="section-padding bg-light">
+            <div class="container">
+                <h2 class="section-title">Notre Engagement Qualité</h2>
+                <div class="engagement-grid">
+                    <div class="eng-card"><h4>Réactivité Garantie 7j/7</h4><p>Conscients des enjeux des syndics (fuites, dégradations, remplacement urgent), nous mettons tout en place pour une intervention ou un chiffrage rapide.</p></div><div class="eng-card"><h4>Hygiène Durable</h4><p>Toutes nos prestations incluent l'utilisation de produits bactéricides, fongicides et surodorants pour garantir à vos co-propriétaires un espace sain.</p></div><div class="eng-card"><h4>Cahier de Liaison Suivi</h4><p>Chaque résidence bénéficie d'un cahier de liaison pour une remontée d'informations fluide entre notre entreprise et les résidents.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALERIE -->
+        <section class="section-padding container">
+            <h2 class="section-title">Le Standard de Qualité IMACOU</h2>
+            <div class="galerie-grid">
+                <img src="img/standard-1.webp" alt="Precision" class="galerie-img" style="width:100%; height:350px; object-fit:cover; object-position:center center; border-radius:8px;">
+                <img src="img/standard-2.webp" alt="Vitrerie" class="galerie-img" style="width:100%; height:350px; object-fit:cover; object-position:center center; border-radius:8px;">
+                <img src="img/standard-3.webp" alt="Sols" class="galerie-img" style="width:100%; height:350px; object-fit:cover; object-position:center center; border-radius:8px;">
+                <img src="img/standard-4.webp" alt="Sanitaires" class="galerie-img" style="width:100%; height:350px; object-fit:cover; object-position:center center; border-radius:8px;">
+                <img src="img/standard-5.webp" alt="Peinture" class="galerie-img" style="width:100%; height:350px; object-fit:cover; object-position:center center; border-radius:8px;">
+                <img src="img/standard-6.webp" alt="Livraison" class="galerie-img" style="width:100%; height:350px; object-fit:cover; object-position:center center; border-radius:8px;">
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="section-padding bg-light">
+            <div class="container">
+                <h2 class="section-title">Nos Autres Services</h2>
+                <div class="services-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:2rem;">
+                    <article class="service-card">
+                        <img src="img/bureau.webp" alt="Nettoyage de bureaux" loading="lazy" style="width:100%; height:220px; object-fit:cover; border-bottom:3px solid #C5A059;">
+                        <div class="service-card-content" style="padding:1.5rem;">
+                            <h3 style="margin-top:0; font-size:1.3rem; margin-bottom:1rem;">Nettoyage de Bureaux et Locaux</h3>
+                            <p style="color:#555; margin-bottom:1.5rem;">Maintenance et propreté de vos espaces de travail, open-spaces et bureaux de direction. Un cadre sain pour vos collaborateurs.</p>
+                            <a href="nettoyage-bureaux-locaux-marseille.html" class="service-link" style="color:#C5A059; font-weight:600; text-decoration:none;">Découvrir l'expertise ➩</a>
+                        </div>
+                    </article>
+                    <article class="service-card">
+                        <img src="img/fin-chantier.webp" alt="Nettoyage fin de chantier" loading="lazy" style="width:100%; height:220px; object-fit:cover; border-bottom:3px solid #C5A059;">
+                        <div class="service-card-content" style="padding:1.5rem;">
+                            <h3 style="margin-top:0; font-size:1.3rem; margin-bottom:1rem;">Nettoyage de Fin de Chantier</h3>
+                            <p style="color:#555; margin-bottom:1.5rem;">Décapage, élimination des résidus de plâtre, peinture, voile de ciment et poussières fines. Remise en état totale avant livraison ou emménagement.</p>
+                            <a href="nettoyage-fin-de-chantier-marseille.html" class="service-link" style="color:#C5A059; font-weight:600; text-decoration:none;">Découvrir l'expertise ➩</a>
+                        </div>
+                    </article>
+                    <article class="service-card">
+                        <img src="img/resto.webp" alt="Nettoyage restaurant et cuisine" loading="lazy" style="width:100%; height:220px; object-fit:cover; border-bottom:3px solid #C5A059;">
+                        <div class="service-card-content" style="padding:1.5rem;">
+                            <h3 style="margin-top:0; font-size:1.3rem; margin-bottom:1rem;">Nettoyage de Restaurant et Cuisine Pro</h3>
+                            <p style="color:#555; margin-bottom:1.5rem;">Dégraissage intensif, nettoyage des hottes et de l'inox pour les professionnels de la restauration.</p>
+                            <a href="nettoyage-restaurant-cuisine-marseille.html" class="service-link" style="color:#C5A059; font-weight:600; text-decoration:none;">Découvrir l'expertise ➩</a>
+                        </div>
+                    </article>
+                    <article class="service-card">
+                        <img src="img/vitre.jpg" alt="Nettoyage vitres et textiles" loading="lazy" style="width:100%; height:220px; object-fit:cover; border-bottom:3px solid #C5A059;">
+                        <div class="service-card-content" style="padding:1.5rem;">
+                            <h3 style="margin-top:0; font-size:1.3rem; margin-bottom:1rem;">Nettoyage de Vitres et Textiles</h3>
+                            <p style="color:#555; margin-bottom:1.5rem;">Shampouinage de moquettes, nettoyage de canapés et vitrerie professionnelle.</p>
+                            <a href="nettoyage-vitres-textiles-marseille.html" class="service-link" style="color:#C5A059; font-weight:600; text-decoration:none;">Découvrir l'expertise ➩</a>
+                        </div>
+                    </article>
+                    <article class="service-card">
+                        <img src="img/commerces.webp" alt="Nettoyage medical et commerces" loading="lazy" style="width:100%; height:220px; object-fit:cover; border-bottom:3px solid #C5A059;">
+                        <div class="service-card-content" style="padding:1.5rem;">
+                            <h3 style="margin-top:0; font-size:1.3rem; margin-bottom:1rem;">Nettoyage Médical et Commerces</h3>
+                            <p style="color:#555; margin-bottom:1.5rem;">Entretien de cabinets médicaux, vitrines de commerces et espaces exigeant des protocoles sanitaires et une désinfection rigoureuse.</p>
+                            <a href="nettoyage-medical-commerces-marseille.html" class="service-link" style="color:#C5A059; font-weight:600; text-decoration:none;">Découvrir l'expertise ➩</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section-padding container">
+            <h2 class="section-title">FAQ Technique</h2>
+            <div class="faq-container">
+                <details><summary>Prenez-vous en charge la sortie et rentrée des poubelles ?</summary><p>Oui, nous calons nos interventions sur les plannings de ramassage de la Métropole Aix-Marseille-Provence pour éviter les nuisances olfactives.</p></details><details><summary>Comment adaptez-vous vos prestations aux besoins de chaque résidence ?</summary><p>Nous réalisons un diagnostic gratuit de votre immeuble pour définir un plan d'entretien personnalisé. Fréquence, zones prioritaires et horaires d'intervention : tout est sur mesure.</p></details><details><summary>Pouvez-vous remplacer votre agent pendant ses congés estivaux ?</summary><p>Absolument. Nos contrats incluent le remplacement systématique des agents d'entretien pour congés, maladie ou formation, sans interruption de service pour la copropriété.</p></details>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section-padding bg-light">
+            <div class="container" id="contact" style="text-align: center;">
+                <h2 class="section-title">Besoin d'un devis ?</h2>
+                <p style="color: #666; max-width: 600px; margin: -2rem auto 2rem; font-size: 1.05rem;">Contactez-nous pour obtenir un devis gratuit et personnalisé. Nous vous répondons en moins de 24h.</p>
+                <a href="contact.html" class="btn-gold" style="padding: 18px 45px; font-size: 1.1rem;">Demander un devis gratuit</a>
+            </div>
+        </section>
+    </main>
+
+    <footer style="background:#1a1a1a; color:#fff; padding:4rem 0 2rem; line-height:1.6; font-size:0.9rem;">
+        <div class="container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:3rem;">
+            <div>
+                <h3 style="color:#C5A059; margin-bottom:1.2rem; font-size:1.1rem; text-transform:uppercase; letter-spacing:1px;">Imacou Service Propreté</h3>
+                <ul style="list-style:none; padding:0; margin:0;">
+                    <li style="display: flex; align-items: flex-start; gap: 15px; margin-bottom: 1.2rem;">
+                        <span style="background: rgba(193, 154, 91, 0.1); color: #C5A059; padding: 10px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
+                            </svg>
+                        </span>
+                        <div style="padding-top: 4px;">
+                            <span style="display: block; font-weight: 600; font-size: 1.05rem; margin-bottom: 2px;">412 Boulevard National</span>
+                            <span style="color: #aaa; font-size: 0.95rem;">13003 Marseille</span>
+                        </div>
+                    </li>
+                    <li style="display: flex; align-items: center; gap: 15px;">
+                        <span style="background: rgba(193, 154, 91, 0.1); color: #C5A059; padding: 10px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"/>
+                            </svg>
+                        </span>
+                        <span style="font-weight: 600; font-size: 1.15rem; letter-spacing: 0.5px;">07 49 03 95 70</span>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color:#fff; margin-bottom:1.2rem; font-size:1.1rem;">Zone d'Intervention</h4>
+                <p style="color:#aaa;">Intervention rapide sur l'ensemble de Marseille intra-muros, Aix-en-Provence, Aubagne, Vitrolles et Marignane pour le nettoyage B2B et B2C.</p>
+            </div>
+            <div>
+                <h4 style="color:#fff; margin-bottom:1.2rem; font-size:1.1rem;">Engagements</h4>
+                <ul style="list-style:none; padding:0; margin:0; color:#aaa;">
+                    <li style="margin-bottom: 0.8rem; display: flex; align-items: center; gap: 8px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#C5A059" viewBox="0 0 16 16"><path d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.267.267 0 0 1 .02-.022z"/></svg> 
+                        Intervention Réactive 7j/7
+                    </li>
+                    <li style="display: flex; align-items: center; gap: 8px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#C5A059" viewBox="0 0 16 16"><path d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.267.267 0 0 1 .02-.022z"/></svg>
+                        Devis Gratuit Transparent
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="container" style="text-align:center; margin-top:3rem; padding-top:2rem; border-top:1px solid #333; color:#777; display: flex; flex-direction: column; gap: 10px; align-items: center;">
+            <div>&copy; 2026 Imacou Service Propreté - Tous droits réservés.</div>
+            <div><a href="mentions-legales.html" style="color: #C5A059; text-decoration: none; font-weight: 500;">Mentions Légales & Politique de Confidentialité</a></div>
+        </div>
+    </footer>
+
+
+</body>
+</html>
