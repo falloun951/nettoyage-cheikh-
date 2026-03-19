@@ -7,6 +7,15 @@
     --color-footer-text: #FFFFFF;
 }
 
+* {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
 body {
     margin: 0;
     font-family: 'Inter', sans-serif;
@@ -56,6 +65,15 @@ nav a {
 
 nav a:hover {
     color: var(--color-accent-gold);
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--color-text-primary);
+    line-height: 1;
+    order: 2;
 }
 
 .cta-btn {
@@ -199,16 +217,22 @@ nav a:hover {
     margin-bottom: 3rem;
 }
 
+/* Zoom on card images to hide watermarks */
+.service-card img,
+.zone-card img {
+    object-position: center top;
+}
+
 .service-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 2rem;
 }
 
 .service-card {
     background: white;
-    padding: 2rem;
-    border-radius: 8px;
+    padding: 0;
+    border-radius: 12px;
     text-align: left;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
     transition: transform 0.3s ease;
@@ -285,6 +309,10 @@ nav a:hover {
 }
 
 @media (max-width: 768px) {
+    .about {
+        flex-direction: column-reverse;
+    }
+
     .masonry {
         grid-template-columns: 1fr;
     }
@@ -452,11 +480,50 @@ footer {
 
 @media (max-width: 768px) {
 
-    .hero,
-    .about,
-    .contact,
-    .advantages {
+    /* --- Mobile Header & Nav --- */
+    header {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        order: 3;
+        padding: 1rem 0;
+        border-top: 1px solid #eee;
+    }
+
+    nav.active {
+        display: block;
+    }
+
+    nav ul {
         flex-direction: column;
+        gap: 0;
+        align-items: stretch;
+        display: flex;
+    }
+
+    nav ul li {
+        text-align: center;
+    }
+
+    nav ul li a {
+        display: block;
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    /* --- Mobile Hero --- */
+    .hero {
+        flex-direction: column;
+        padding: 2rem 5%;
+        gap: 1.5rem;
+        min-height: auto;
     }
 
     .hero-content {
@@ -464,15 +531,89 @@ footer {
         text-align: center;
     }
 
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
     .hero-actions {
         justify-content: center;
     }
 
-    nav ul {
-        display: none;
+    /* --- Mobile Layout Columns --- */
+    .contact,
+    .advantages {
+        flex-direction: column;
+        padding: 3rem 5%;
     }
 
+    .about {
+        flex-direction: column-reverse;
+        padding: 3rem 5%;
+    }
+
+    /* --- Mobile Service Grid --- */
+    .service-card img,
+    .zone-card img {
+        object-position: center top;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .masonry {
+        grid-template-columns: 1fr;
+    }
+
+    /* --- Mobile Footer --- */
     .footer-badges {
         text-align: left;
     }
+
+    /* --- Mobile General Typography --- */
+    h2 {
+        font-size: 1.6rem !important;
+    }
+
+    /* --- Mobile Masonry 2x2 --- */
+    .masonry {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    /* --- Mobile Zone Grid --- */
+    .zone-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* --- Mobile Card Image Height --- */
+    .service-card img,
+    .zone-card img {
+        height: 250px;
+    }
+}
+/* --- ANTI WATERMARK SCALING --- */
+/* Card images: scale + clip to prevent overflow into title area */
+.service-card img, .zone-card img, .svc-card-img, .pole-card-img {
+    transform: scale(1.15);
+    transform-origin: top left;
+    clip-path: inset(0);
+}
+/* Hero banner images: contained by absolute-positioned wrappers */
+.zi-hero-bg img, .zone-hero-bg img, .svc-hero-bg img, .page-hero-bg img {
+    transform: scale(1.15);
+    transform-origin: top left;
+}
+.page-hero::before {
+    transform: scale(1.15);
+    transform-origin: top left;
+}
+.service-card, .zone-card, .svc-card, .pole-card {
+    overflow: hidden;
+}
+.zi-hero-bg, .zone-hero-bg, .svc-hero-bg, .page-hero-bg, .page-hero {
+    overflow: hidden !important;
 }

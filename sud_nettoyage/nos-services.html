@@ -1,7 +1,8 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 
 <head>
+    <link rel="icon" type="image/png" href="img/favicon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nos Services de Nettoyage Professionnel | Imacou Service Propreté Marseille</title>
@@ -113,12 +114,20 @@
             box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
         }
 
+        .svc-card-img-wrap {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+        }
+
         .svc-card-img {
             width: 100%;
-            height: 380px;
+            height: 100%;
             object-fit: cover;
             object-position: center top;
-            border-bottom: 3px solid #C5A059;
+            display: block;
         }
 
         .svc-card-body {
@@ -126,6 +135,9 @@
             display: flex;
             flex-direction: column;
             flex-grow: 1;
+            border-top: 3px solid #C5A059;
+            position: relative;
+            z-index: 1;
         }
 
         .svc-card-body h2 {
@@ -238,6 +250,14 @@
                 font-size: 2rem;
             }
 
+            .svc-card-img-wrap {
+                height: 220px;
+            }
+
+            .svc-card-body {
+                padding-top: 1.8rem;
+            }
+
             .reassurance-banner {
                 flex-direction: column;
                 text-align: center;
@@ -255,7 +275,7 @@
       "image": "https://www.imacou-nettoyage.fr/img/logo.png",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "412 Boulevard National",
+        "streetAddress": "Marseille",
         "addressLocality": "Marseille",
         "postalCode": "13003",
         "addressCountry": "FR"
@@ -273,14 +293,15 @@
 
     <!-- Header & Navigation -->
     <header>
-        <a href="index.html" class="logo"><img src="img/logo.png" alt="Imacou Service Propreté" style="height: 75px; width: auto;"></a>
+        <a href="/" class="logo"><img src="img/logo.png" alt="Imacou Service Propreté" style="height: 75px; width: auto;"></a>
+        <div class="menu-toggle">☰</div>
         <nav>
             <ul>
-                <li><a href="index.html">Accueil</a></li>
-                <li><a href="nos-services.html" class="active">Nos Services</a></li>
-                <li><a href="zones-intervention.html">Zones d'intervention</a></li>
-                <li><a href="a-propos.html">À propos</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="/">Accueil</a></li>
+                <li><a href="nos-services" class="active">Nos Services</a></li>
+                <li><a href="zones-intervention">Zones d'intervention</a></li>
+                <li><a href="a-propos">À propos</a></li>
+                <li><a href="contact">Contact</a></li>
             </ul>
         </nav>
     </header>
@@ -308,94 +329,112 @@
             <div class="services-grid">
 
                 <!-- Carte 1 : Bureaux -->
-                <article class="svc-card">
-                    <img class="svc-card-img"
-                        src="img/bureau.webp"
-                        alt="Nettoyage de bureaux et locaux professionnels" loading="lazy">
+                <a href="nettoyage-bureaux-locaux-marseille" class="svc-card" style="text-decoration:none; color:inherit; cursor:pointer;">
+                    <div class="svc-card-img-wrap">
+                        <img class="svc-card-img"
+                            src="img/bureau.webp"
+                            alt="Nettoyage de bureaux et locaux professionnels" loading="lazy">
+                    </div>
                     <div class="svc-card-body">
                         <h2>Nettoyage de Bureaux et Locaux</h2>
                         <p>Maintenance et propreté de vos espaces de travail, open-spaces et bureaux de direction. Un cadre sain pour vos collaborateurs. Des prix imbattables pour une prestation haut de gamme.</p>
                         <div class="svc-focus">
                             <strong>Points forts :</strong> Intervention en horaires décalés, dépoussiérage, aspiration, désinfection des points de contact, entretien des sanitaires.
                         </div>
-                        <a href="nettoyage-bureaux-locaux-marseille.html" class="svc-link">Découvrir notre expertise ➝</a>
-                    </div>
-                </article>
+                        
+                                            <span class="svc-link" style="display:inline-flex; align-items:center; gap:6px; color:#C5A059; font-weight:600; margin-top:auto;">Découvrir notre expertise ➝</span>
+</div>
+                </a>
 
                 <!-- Carte 2 : Immeuble -->
-                <article class="svc-card">
-                    <img class="svc-card-img"
-                        src="img/immeuble.webp"
-                        alt="Nettoyage immeuble et copropriété" loading="lazy">
+                <a href="nettoyage-immeuble-copropriete-marseille" class="svc-card" style="text-decoration:none; color:inherit; cursor:pointer;">
+                    <div class="svc-card-img-wrap">
+                        <img class="svc-card-img"
+                            src="img/immeuble.webp"
+                            alt="Nettoyage immeuble et copropriété" loading="lazy">
+                    </div>
                     <div class="svc-card-body">
                         <h2>Nettoyage d'Immeuble et Copropriété</h2>
                         <p>Entretien des parties communes et gestion des poubelles. Halls, escaliers, ascenseurs : nos équipes garantissent la satisfaction des résidents à un tarif imbattable.</p>
                         <div class="svc-focus">
                             <strong>Points forts :</strong> Nettoyage hall d'entrée, lavage escaliers, entretien ascenseurs, sortie des poubelles, entretien régulier ou ponctuel.
                         </div>
-                        <a href="nettoyage-immeuble-copropriete-marseille.html" class="svc-link">Découvrir notre expertise ➝</a>
-                    </div>
-                </article>
+                        
+                                            <span class="svc-link" style="display:inline-flex; align-items:center; gap:6px; color:#C5A059; font-weight:600; margin-top:auto;">Découvrir notre expertise ➝</span>
+</div>
+                </a>
 
                 <!-- Carte 3 : Fin de Chantier -->
-                <article class="svc-card">
-                    <img class="svc-card-img"
-                        src="img/fin-chantier.webp"
-                        alt="Nettoyage fin de chantier" loading="lazy">
+                <a href="nettoyage-fin-de-chantier-marseille" class="svc-card" style="text-decoration:none; color:inherit; cursor:pointer;">
+                    <div class="svc-card-img-wrap">
+                        <img class="svc-card-img"
+                            src="img/fin-chantier.webp"
+                            alt="Nettoyage fin de chantier" loading="lazy">
+                    </div>
                     <div class="svc-card-body">
                         <h2>Nettoyage de Fin de Chantier</h2>
                         <p>Décapage, élimination des résidus de plâtre, peinture, voile de ciment et poussières fines. Remise en état totale avant livraison ou emménagement au meilleur prix.</p>
                         <div class="svc-focus">
                             <strong>Points forts :</strong> Décapage sols, nettoyage vitres post-travaux, élimination poussières, protection des matériaux, livraison clé en main.
                         </div>
-                        <a href="nettoyage-fin-de-chantier-marseille.html" class="svc-link">Découvrir notre expertise ➝</a>
-                    </div>
-                </article>
+                        
+                                            <span class="svc-link" style="display:inline-flex; align-items:center; gap:6px; color:#C5A059; font-weight:600; margin-top:auto;">Découvrir notre expertise ➝</span>
+</div>
+                </a>
 
                 <!-- Carte 4 : Restaurant -->
-                <article class="svc-card">
-                    <img class="svc-card-img"
-                        src="img/resto.webp"
-                        alt="Nettoyage restaurant et cuisine professionnelle" loading="lazy">
+                <a href="nettoyage-restaurant-cuisine-marseille" class="svc-card" style="text-decoration:none; color:inherit; cursor:pointer;">
+                    <div class="svc-card-img-wrap">
+                        <img class="svc-card-img"
+                            src="img/resto.webp"
+                            alt="Nettoyage restaurant et cuisine professionnelle" loading="lazy">
+                    </div>
                     <div class="svc-card-body">
                         <h2>Nettoyage de Restaurant et Cuisine Pro</h2>
                         <p>Dégraissage intensif, nettoyage des hottes et de l'inox. Nous prenons soin de votre établissement avec des tarifs compétitifs pour accueillir vos clients dans les meilleures conditions.</p>
                         <div class="svc-focus">
                             <strong>Points forts :</strong> Dégraissage hottes et extracteurs, nettoyage inox, entretien salle et terrasse, sol antidérapant.
                         </div>
-                        <a href="nettoyage-restaurant-cuisine-marseille.html" class="svc-link">Découvrir notre expertise ➝</a>
-                    </div>
-                </article>
+                        
+                                            <span class="svc-link" style="display:inline-flex; align-items:center; gap:6px; color:#C5A059; font-weight:600; margin-top:auto;">Découvrir notre expertise ➝</span>
+</div>
+                </a>
 
                 <!-- Carte 5 : Vitres et Textiles -->
-                <article class="svc-card">
-                    <img class="svc-card-img"
-                        src="img/vitre.jpg"
-                        alt="Nettoyage vitres et textiles" loading="lazy">
+                <a href="nettoyage-vitres-textiles-marseille" class="svc-card" style="text-decoration:none; color:inherit; cursor:pointer;">
+                    <div class="svc-card-img-wrap">
+                        <img class="svc-card-img"
+                            src="img/vitre.jpg"
+                            alt="Nettoyage vitres et textiles" loading="lazy">
+                    </div>
                     <div class="svc-card-body">
                         <h2>Nettoyage de Vitres et Textiles</h2>
                         <p>Shampouinage de moquettes, nettoyage de canapés et vitrerie professionnelle. Nous redonnons éclat à vos surfaces vitrées et ravivons vos textiles.</p>
                         <div class="svc-focus">
                             <strong>Points forts :</strong> Shampouinage moquettes, nettoyage canapés et fauteuils, vitrerie intérieure et extérieure, résultat garanti.
                         </div>
-                        <a href="nettoyage-vitres-textiles-marseille.html" class="svc-link">Découvrir notre expertise ➝</a>
-                    </div>
-                </article>
+                        
+                                            <span class="svc-link" style="display:inline-flex; align-items:center; gap:6px; color:#C5A059; font-weight:600; margin-top:auto;">Découvrir notre expertise ➝</span>
+</div>
+                </a>
 
                 <!-- Carte 6 : Médical et Commerces -->
-                <article class="svc-card">
-                    <img class="svc-card-img"
-                        src="img/commerces.webp"
-                        alt="Nettoyage cabinet médical et commerces" loading="lazy">
+                <a href="nettoyage-medical-commerces-marseille" class="svc-card" style="text-decoration:none; color:inherit; cursor:pointer;">
+                    <div class="svc-card-img-wrap">
+                        <img class="svc-card-img"
+                            src="img/commerces.webp"
+                            alt="Nettoyage cabinet médical et commerces" loading="lazy">
+                    </div>
                     <div class="svc-card-body">
                         <h2>Nettoyage Médical et Commerces</h2>
                         <p>Entretien de cabinets médicaux, vitrines de commerces et espaces exigeant des protocoles sanitaires et une désinfection rigoureuse. Qualité irréprochable à prix accessible.</p>
                         <div class="svc-focus">
                             <strong>Points forts :</strong> Désinfection surfaces sensibles, entretien vitrines, salle d'attente et sanitaires, protocoles adaptés.
                         </div>
-                        <a href="nettoyage-medical-commerces-marseille.html" class="svc-link">Découvrir notre expertise ➝</a>
-                    </div>
-                </article>
+                        
+                                            <span class="svc-link" style="display:inline-flex; align-items:center; gap:6px; color:#C5A059; font-weight:600; margin-top:auto;">Découvrir notre expertise ➝</span>
+</div>
+                </a>
 
             </div>
         </section>
@@ -406,7 +445,7 @@
                 <h2>Besoin d'un Devis Personnalisé ?</h2>
                 <div class="reassurance-banner">
                     <p>Chaque espace est unique. <span>Contactez-nous pour obtenir un devis gratuit et sur mesure</span>, adapté à vos besoins et à votre budget.</p>
-                    <a href="contact.html" class="btn-gold">Demander un devis gratuit</a>
+                    <a href="contact" class="btn-gold">Demander un devis gratuit</a>
                 </div>
             </div>
         </section>
@@ -414,8 +453,8 @@
     </main>
 
     <!-- Footer -->
-    <footer style="background:#1a1a1a; color:#fff; padding:4rem 0 2rem; line-height:1.6; font-size:0.9rem;">
-        <div class="container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:3rem;">
+    <footer style="background:#1a1a1a; color:#fff; padding:4rem 5% 2rem; line-height:1.6; font-size:0.9rem;">
+        <div class="container footer-content-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:3rem; overflow-wrap: break-word; word-wrap: break-word; overflow: hidden; max-width: 100%;">
             <div>
                 <h3 style="color:#C5A059; margin-bottom:1.2rem; font-size:1.1rem; text-transform:uppercase; letter-spacing:1px;">Imacou Service Propreté</h3>
                 <ul style="list-style:none; padding:0; margin:0;">
@@ -426,8 +465,8 @@
                             </svg>
                         </span>
                         <div style="padding-top: 4px;">
-                            <span style="display: block; font-weight: 600; font-size: 1.05rem; margin-bottom: 2px;">412 Boulevard National</span>
-                            <span style="color: #aaa; font-size: 0.95rem;">13003 Marseille</span>
+                            <span style="display: block; font-weight: 600; font-size: 1.05rem; margin-bottom: 2px;">Marseille</span>
+                            <span style="color: #aaa; font-size: 0.95rem;">France</span>
                         </div>
                     </li>
                     <li style="display: flex; align-items: center; gap: 15px;">
@@ -460,7 +499,42 @@
         </div>
         <div class="container" style="text-align:center; margin-top:3rem; padding-top:2rem; border-top:1px solid #333; color:#777; display: flex; flex-direction: column; gap: 10px; align-items: center;">
             <div>&copy; 2026 Imacou Service Propreté - Tous droits réservés.</div>
-            <div><a href="mentions-legales.html" style="color: #C5A059; text-decoration: none; font-weight: 500;">Mentions Légales &amp; Politique de Confidentialité</a></div>
+            <div><a href="mentions-legales" style="color: #C5A059; text-decoration: none; font-weight: 500;">Mentions Légales &amp; Politique de Confidentialité</a></div>
+        </div>
+    
+        <div style="margin-top:2.5rem; padding-top:2rem; border-top:1px solid #333;">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; max-width:1200px; margin:0 auto;">
+                <div>
+                    <h4 style="color:#C5A059; margin-bottom:1rem; font-size:0.95rem;">🛠️ Services (Marseille)</h4>
+                    <ul style="list-style:none; padding:0; margin:0; font-size:0.85rem;">
+                        <li style="margin-bottom:0.5rem;"><a href="nos-services" style="color:#aaa; text-decoration:none;">Tous nos services</a></li>
+                        <li style="margin-bottom:0.5rem;"><a href="nettoyage-bureaux-locaux-marseille" style="color:#aaa; text-decoration:none;">Nettoyage Bureaux & Locaux</a></li>
+                        <li style="margin-bottom:0.5rem;"><a href="nettoyage-fin-de-chantier-marseille" style="color:#aaa; text-decoration:none;">Nettoyage Fin de Chantier</a></li>
+                        <li style="margin-bottom:0.5rem;"><a href="nettoyage-immeuble-copropriete-marseille" style="color:#aaa; text-decoration:none;">Nettoyage Immeuble & Copropriété</a></li>
+                        <li style="margin-bottom:0.5rem;"><a href="nettoyage-medical-commerces-marseille" style="color:#aaa; text-decoration:none;">Nettoyage Médical & Commerces</a></li>
+                        <li style="margin-bottom:0.5rem;"><a href="nettoyage-restaurant-cuisine-marseille" style="color:#aaa; text-decoration:none;">Nettoyage Restaurant & Cuisine</a></li>
+                        <li style="margin-bottom:0.5rem;"><a href="nettoyage-vitres-textiles-marseille" style="color:#aaa; text-decoration:none;">Nettoyage Vitres & Textiles</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color:#C5A059; margin-bottom:1rem; font-size:0.95rem;">📍 Pages Locales</h4>
+                    <ul style="list-style:none; padding:0; margin:0; font-size:0.85rem;">
+                        <li style="margin-bottom:0.5rem;"><a href="nettoyage-marseille" style="color:#aaa; text-decoration:none;">Nettoyage Marseille</a></li>
+                        <li style="margin-bottom:0.5rem;"><a href="nettoyage-aix-en-provence" style="color:#aaa; text-decoration:none;">Nettoyage Aix-en-Provence</a></li>
+                        <li style="margin-bottom:0.5rem;"><a href="nettoyage-aubagne" style="color:#aaa; text-decoration:none;">Nettoyage Aubagne</a></li>
+                        <li style="margin-bottom:0.5rem;"><a href="nettoyage-vitrolles" style="color:#aaa; text-decoration:none;">Nettoyage Vitrolles</a></li>
+                        <li style="margin-bottom:0.5rem;"><a href="zones-intervention" style="color:#aaa; text-decoration:none;">Zones d'intervention</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color:#C5A059; margin-bottom:1rem; font-size:0.95rem;">📄 Informations & Contact</h4>
+                    <ul style="list-style:none; padding:0; margin:0; font-size:0.85rem;">
+                        <li style="margin-bottom:0.5rem;"><a href="a-propos" style="color:#aaa; text-decoration:none;">À Propos</a></li>
+                        <li style="margin-bottom:0.5rem;"><a href="contact" style="color:#aaa; text-decoration:none;">Contact</a></li>
+                        <li style="margin-bottom:0.5rem;"><a href="mentions-legales" style="color:#aaa; text-decoration:none;">Mentions Légales</a></li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </footer>
 
@@ -473,6 +547,19 @@
         </svg>
     </a>
 
+
+    <!-- Mobile Menu Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const nav = document.querySelector('nav');
+            if (menuToggle && nav) {
+                menuToggle.addEventListener('click', () => {
+                    nav.classList.toggle('active');
+                });
+            }
+        });
+    </script>
 </body>
 
 </html>

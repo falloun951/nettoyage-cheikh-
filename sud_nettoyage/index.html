@@ -1,7 +1,8 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 
 <head>
+    <link rel="icon" type="image/png" href="img/favicon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Société de Nettoyage Marseille | Imacou Service Propreté</title>
@@ -35,86 +36,184 @@
             box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
         }
 
-        /* Styles pour les cartes 100% visuelles (Services et Zones) */
-        .service-grid {
+        /* Services Grid (svc-card from nos-services) */
+        .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 2rem;
-            margin-top: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto 0;
         }
 
-        .zone-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .service-card,
-        .zone-card {
+        .svc-card {
             background: #fff;
-            border: 1px solid #eaeaea;
             border-radius: 12px;
             overflow: hidden;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease;
-            padding: 0;
-            /* Override old padding from style.css */
         }
 
-        .service-card:hover,
-        .zone-card:hover {
-            transform: translateY(-5px);
+        .svc-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
         }
 
-        .service-card img,
-        .zone-card img {
+        .svc-card-img-wrap {
             width: 100%;
-            height: 380px;
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .svc-card-img {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
             object-position: center top;
-            border-bottom: 3px solid #C5A059;
+            display: block;
         }
 
-        .card-content {
+        .svc-card-body {
             padding: 1.5rem;
             display: flex;
             flex-direction: column;
             flex-grow: 1;
+            border-top: 3px solid #C5A059;
+            position: relative;
+            z-index: 1;
         }
 
-        .card-content h3 {
-            margin-top: 0;
-            font-size: 1.3rem;
-            color: #1a1a1a;
-            margin-bottom: 1rem;
+        .svc-card-body h3 {
+            font-size: 1.2rem;
+            color: #2C2C2C;
+            margin: 0 0 0.75rem 0;
         }
 
-        .card-content p {
+        .svc-card-body p {
             color: #555;
+            margin-bottom: 1rem;
+            line-height: 1.6;
             flex-grow: 1;
-            margin-bottom: 1.5rem;
         }
 
-        .service-link {
+        .svc-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             color: #C5A059;
             font-weight: 600;
             text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            transition: color 0.3s;
+            transition: color 0.3s ease;
+            margin-top: auto;
         }
 
-        .service-link:hover {
+        .svc-link:hover {
+            color: #b08d4f;
+        }
+
+        /* Zones Grid (pole-card from zones-intervention) */
+        .poles-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 2rem auto 0;
+        }
+
+        .pole-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pole-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .pole-card-img-wrap {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .pole-card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+
+        .pole-card-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            border-top: 3px solid #C5A059;
+            position: relative;
+            z-index: 1;
+        }
+
+        .pole-card-body h3 {
+            font-size: 1.3rem;
+            color: #2C2C2C;
+            margin: 0 0 0.75rem 0;
+        }
+
+        .pole-card-body p {
+            color: #555;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .pole-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             color: #C5A059;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            margin-top: auto;
+        }
+
+        .pole-link:hover {
+            color: #b08d4f;
         }
 
         @media (max-width: 768px) {
-            .zone-grid {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            .poles-grid {
                 grid-template-columns: 1fr;
+            }
+            .svc-card-img-wrap {
+                height: 160px;
+            }
+            .pole-card-img-wrap {
+                height: 200px;
+            }
+            .svc-card-body {
+                padding: 1rem;
+            }
+            .svc-card-body h3 {
+                font-size: 0.95rem;
+            }
+            .pole-card-body {
+                padding: 1rem;
             }
         }
 
@@ -150,7 +249,7 @@
       "image": "https://www.imacou-nettoyage.fr/img/logo.png",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "412 Boulevard National",
+        "streetAddress": "Marseille",
         "addressLocality": "Marseille",
         "postalCode": "13008",
         "addressCountry": "FR"
@@ -168,14 +267,15 @@
 
     <!-- Header & Navigation -->
     <header>
-        <a href="index.html" class="logo"><img src="img/logo.png" alt="Imacou Service Propreté" style="height: 75px; width: auto;"></a>
+        <a href="/" class="logo"><img src="img/logo.png" alt="Imacou Service Propreté" style="height: 75px; width: auto;"></a>
+        <div class="menu-toggle">☰</div>
         <nav>
             <ul>
-                <li><a href="index.html">Accueil</a></li>
-                <li><a href="nos-services.html">Nos Services</a></li>
-                <li><a href="zones-intervention.html">Zones d'intervention</a></li>
-                <li><a href="a-propos.html">À propos</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="/">Accueil</a></li>
+                <li><a href="nos-services">Nos Services</a></li>
+                <li><a href="zones-intervention">Zones d'intervention</a></li>
+                <li><a href="a-propos">À propos</a></li>
+                <li><a href="contact">Contact</a></li>
             </ul>
         </nav>
     </header>
@@ -218,78 +318,73 @@
         <!-- Section 3 : Prestations (Silos) -->
         <section id="services" class="services container" style="padding: 4rem 2rem;">
             <h2 style="text-align: center;">Nos Services</h2>
-            <div class="service-grid">
+            <div class="services-grid">
 
-                <!-- Carte 1 -->
-                <article class="service-card">
-                    <img src="img/bureau.webp"
-                        alt="Nettoyage de bureaux Marseille" loading="lazy">
-                    <div class="card-content">
+                <a href="nettoyage-bureaux-locaux-marseille" class="svc-card" style="text-decoration:none; color:inherit; cursor:pointer;">
+                    <div class="svc-card-img-wrap">
+                        <img class="svc-card-img" src="img/bureau.webp" alt="Nettoyage de bureaux Marseille" loading="lazy">
+                    </div>
+                    <div class="svc-card-body">
                         <h3>Nettoyage de Bureaux et Locaux</h3>
-                        <p>Maintenance et propreté de vos espaces de travail, open-spaces et bureaux de direction. Un
-                            cadre sain pour vos collaborateurs.</p>
-                        <a href="nettoyage-bureaux-locaux-marseille.html" class="service-link">Découvrir l'expertise ➝</a>
+                        <p>Maintenance et propreté de vos espaces de travail, open-spaces et bureaux de direction. Un cadre sain pour vos collaborateurs.</p>
+                        <span class="svc-link">Découvrir l'expertise ➝</span>
                     </div>
-                </article>
+                </a>
 
-                <!-- Carte 2 -->
-                <article class="service-card">
-                    <img src="img/immeuble.webp"
-                        alt="Nettoyage immeuble et copropriété Marseille" loading="lazy">
-                    <div class="card-content">
+                <a href="nettoyage-immeuble-copropriete-marseille" class="svc-card" style="text-decoration:none; color:inherit; cursor:pointer;">
+                    <div class="svc-card-img-wrap">
+                        <img class="svc-card-img" src="img/immeuble.webp" alt="Nettoyage immeuble et copropriété Marseille" loading="lazy">
+                    </div>
+                    <div class="svc-card-body">
                         <h3>Nettoyage d'Immeuble et Copropriété</h3>
-                        <p>Entretien des parties communes et gestion des poubelles.
-                            Un service complet pour les résidences à Marseille.</p>
-                        <a href="nettoyage-immeuble-copropriete-marseille.html" class="service-link">Découvrir l'expertise ➝</a>
+                        <p>Entretien des parties communes et gestion des poubelles. Un service complet pour les résidences à Marseille.</p>
+                        <span class="svc-link">Découvrir l'expertise ➝</span>
                     </div>
-                </article>
+                </a>
 
-                <!-- Carte 3 -->
-                <article class="service-card">
-                    <img src="img/fin-chantier.webp"
-                        alt="Nettoyage fin de chantier Marseille" loading="lazy">
-                    <div class="card-content">
+                <a href="nettoyage-fin-de-chantier-marseille" class="svc-card" style="text-decoration:none; color:inherit; cursor:pointer;">
+                    <div class="svc-card-img-wrap">
+                        <img class="svc-card-img" src="img/fin-chantier.webp" alt="Nettoyage fin de chantier Marseille" loading="lazy">
+                    </div>
+                    <div class="svc-card-body">
                         <h3>Nettoyage de Fin de Chantier</h3>
-                        <p>Décapage, élimination des résidus de plâtre, peinture, voile de ciment et poussières fines.
-                            Remise en état totale avant livraison ou emménagement.</p>
-                        <a href="nettoyage-fin-de-chantier-marseille.html" class="service-link">Découvrir l'expertise ➝</a>
+                        <p>Décapage, élimination des résidus de plâtre, peinture, voile de ciment et poussières fines. Remise en état totale avant livraison ou emménagement.</p>
+                        <span class="svc-link">Découvrir l'expertise ➝</span>
                     </div>
-                </article>
+                </a>
 
-                <!-- Carte 4 -->
-                <article class="service-card">
-                    <img src="img/resto.webp"
-                        alt="Nettoyage restaurant et cuisine pro Marseille" loading="lazy">
-                    <div class="card-content">
+                <a href="nettoyage-restaurant-cuisine-marseille" class="svc-card" style="text-decoration:none; color:inherit; cursor:pointer;">
+                    <div class="svc-card-img-wrap">
+                        <img class="svc-card-img" src="img/resto.webp" alt="Nettoyage restaurant et cuisine pro Marseille" loading="lazy">
+                    </div>
+                    <div class="svc-card-body">
                         <h3>Nettoyage de Restaurant et Cuisine Pro</h3>
-                        <p>Dégraissage intensif, nettoyage des hottes et de l'inox pour
-                            les professionnels de la restauration.</p>
-                        <a href="nettoyage-restaurant-cuisine-marseille.html" class="service-link">Découvrir l'expertise ➝</a>
+                        <p>Dégraissage intensif, nettoyage des hottes et de l'inox pour les professionnels de la restauration.</p>
+                        <span class="svc-link">Découvrir l'expertise ➝</span>
                     </div>
-                </article>
+                </a>
 
-                <!-- Carte 5 -->
-                <article class="service-card">
-                    <img src="img/vitre.jpg"
-                        alt="Nettoyage canapés et vitres Marseille" loading="lazy">
-                    <div class="card-content">
+                <a href="nettoyage-vitres-textiles-marseille" class="svc-card" style="text-decoration:none; color:inherit; cursor:pointer;">
+                    <div class="svc-card-img-wrap">
+                        <img class="svc-card-img" src="img/vitre.jpg" alt="Nettoyage canapés et vitres Marseille" loading="lazy">
+                    </div>
+                    <div class="svc-card-body">
                         <h3>Nettoyage de Vitres et Textiles</h3>
                         <p>Shampouinage de moquettes, nettoyage de canapés et vitrerie professionnelle.</p>
-                        <a href="nettoyage-vitres-textiles-marseille.html" class="service-link">Découvrir l'expertise ➝</a>
+                        <span class="svc-link">Découvrir l'expertise ➝</span>
                     </div>
-                </article>
+                </a>
 
-                <!-- Carte 6 -->
-                <article class="service-card">
-                    <img src="img/commerces.webp"
-                        alt="Nettoyage cabinet médical Marseille" loading="lazy">
-                    <div class="card-content">
-                        <h3>Nettoyage Médical et Commerces</h3>
-                        <p>Entretien de cabinets médicaux, vitrines de commerces et espaces exigeant des protocoles
-                            sanitaires et une désinfection rigoureuse.</p>
-                        <a href="nettoyage-medical-commerces-marseille.html" class="service-link">Découvrir l'expertise ➝</a>
+                <a href="nettoyage-medical-commerces-marseille" class="svc-card" style="text-decoration:none; color:inherit; cursor:pointer;">
+                    <div class="svc-card-img-wrap">
+                        <img class="svc-card-img" src="img/commerces.webp" alt="Nettoyage cabinet médical Marseille" loading="lazy">
                     </div>
-                </article>
+                    <div class="svc-card-body">
+                        <h3>Nettoyage Médical et Commerces</h3>
+                        <p>Entretien de cabinets médicaux, vitrines de commerces et espaces exigeant des protocoles sanitaires et une désinfection rigoureuse.</p>
+                        <span class="svc-link">Découvrir l'expertise ➝</span>
+                    </div>
+                </a>
 
             </div>
         </section>
@@ -323,55 +418,51 @@
         <section id="zones" class="zones">
             <div class="container">
                 <h2>Nos Secteurs d'Intervention</h2>
-                <div class="zone-grid">
+                <div class="poles-grid">
 
-                    <article class="zone-card">
-                        <img src="img/marseille.webp"
-                            alt="Secteur Marseille 13008" loading="lazy">
-                        <div class="card-content">
+                    <a href="nettoyage-marseille" class="pole-card" style="text-decoration:none; color:inherit; cursor:pointer; display:block;">
+                        <div class="pole-card-img-wrap">
+                            <img class="pole-card-img" src="img/marseille.webp" alt="Secteur Marseille 13008 et centre" loading="lazy">
+                        </div>
+                        <div class="pole-card-body">
                             <h3>Marseille & Alentours</h3>
-                            <p>Nos équipes maillent l'ensemble de la métropole (notamment les secteurs 13008, 13011,
-                                13015) pour une réactivité optimale.</p>
-                            <a href="nettoyage-marseille.html" class="service-link">Notre
-                                expertise ➝</a>
+                            <p>Nos équipes maillent l'ensemble de la métropole (notamment les secteurs 13008, 13011, 13015) pour une réactivité optimale.</p>
+                            <span class="pole-link">Notre expertise ➝</span>
                         </div>
-                    </article>
+                    </a>
 
-                    <article class="zone-card">
-                        <img src="img/vitrolles.webp"
-                            alt="Secteur Vitrolles et Marignane" loading="lazy">
-                        <div class="card-content">
+                    <a href="nettoyage-vitrolles" class="pole-card" style="text-decoration:none; color:inherit; cursor:pointer; display:block;">
+                        <div class="pole-card-img-wrap">
+                            <img class="pole-card-img" src="img/vitrolles.webp" alt="Nettoyage industriel Vitrolles" loading="lazy">
+                        </div>
+                        <div class="pole-card-body">
                             <h3>Vitrolles & Marignane</h3>
-                            <p>Nettoyage spécialisé B2B pour les entrepôts, usines et zones industrielles situées à
-                                Vitrolles, Marignane et alentours.</p>
-                            <a href="nettoyage-vitrolles.html" class="service-link">Notre expertise
-                                ➝</a>
+                            <p>Nettoyage spécialisé B2B pour les entrepôts, usines et zones industrielles situées à Vitrolles, Marignane et alentours.</p>
+                            <span class="pole-link">Notre expertise ➝</span>
                         </div>
-                    </article>
+                    </a>
 
-                    <article class="zone-card">
-                        <img src="img/aix.webp"
-                            alt="Secteur Aix-en-Provence" loading="lazy">
-                        <div class="card-content">
+                    <a href="nettoyage-aix-en-provence" class="pole-card" style="text-decoration:none; color:inherit; cursor:pointer; display:block;">
+                        <div class="pole-card-img-wrap">
+                            <img class="pole-card-img" src="img/aix.webp" alt="Nettoyage Aix-en-Provence" loading="lazy">
+                        </div>
+                        <div class="pole-card-body">
                             <h3>Aix-en-Provence & Alentours</h3>
-                            <p>Interventions régulières sur Aix-en-Provence, Gardanne et tout le Pays d'Aix pour vos
-                                immeubles et locaux commerciaux.</p>
-                            <a href="nettoyage-aix-en-provence.html" class="service-link">Notre expertise
-                                ➝</a>
+                            <p>Interventions régulières sur Aix-en-Provence, Gardanne et tout le Pays d'Aix pour vos immeubles et locaux commerciaux.</p>
+                            <span class="pole-link">Notre expertise ➝</span>
                         </div>
-                    </article>
+                    </a>
 
-                    <article class="zone-card">
-                        <img src="img/aubagne.webp"
-                            alt="Secteur Aubagne et Littoral" loading="lazy">
-                        <div class="card-content">
-                            <h3>Aubagne & Est Marseillais</h3>
-                            <p>Nous couvrons le secteur d'Aubagne, Allauch et Plan-de-Cuques jusqu'à La Ciotat pour vous
-                                offrir un service premium de proximité.</p>
-                            <a href="nettoyage-aubagne.html" class="service-link">Notre expertise
-                                ➝</a>
+                    <a href="nettoyage-aubagne" class="pole-card" style="text-decoration:none; color:inherit; cursor:pointer; display:block;">
+                        <div class="pole-card-img-wrap">
+                            <img class="pole-card-img" src="img/aubagne.webp" alt="Nettoyage Aubagne Allauch" loading="lazy">
                         </div>
-                    </article>
+                        <div class="pole-card-body">
+                            <h3>Aubagne & Est Marseillais</h3>
+                            <p>Nous couvrons le secteur d'Aubagne, Allauch et Plan-de-Cuques jusqu'à La Ciotat pour vous offrir un service premium de proximité.</p>
+                            <span class="pole-link">Notre expertise ➝</span>
+                        </div>
+                    </a>
 
                 </div>
             </div>
@@ -383,7 +474,7 @@
             <p style="text-align: center; color: #555; max-width: 700px; margin: -1rem auto 2.5rem;">Découvrez le niveau
                 d'exigence et de finition que nous appliquons à l'entretien de chaque espace professionnel, résidentiel
                 ou fin de chantier.</p>
-            <div class="masonry" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; overflow: hidden;">
+            <div class="masonry" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; overflow: hidden;">
                 <img src="img/standard-1.webp" alt="Standard de nettoyage pour vitrerie professionnelle" loading="lazy" style="width:100%; height:350px; object-fit:cover; object-position:center center; border-radius:8px;">
                 <img src="img/standard-2.webp" alt="Standard de propreté pour hall d'immeuble" loading="lazy" style="width:100%; height:350px; object-fit:cover; object-position:center center; border-radius:8px;">
                 <img src="img/standard-3.webp" alt="Standard de nettoyage pour locaux industriels" loading="lazy" style="width:100%; height:350px; object-fit:cover; object-position:center center; border-radius:8px;">
@@ -435,21 +526,21 @@
             </div>
             <div class="contact-info">
                 <div class="map">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2904.2!2d5.3698!3d43.3096!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12c9c0c5e4a0b9e7%3A0x0!2s412+Boulevard+National%2C+13003+Marseille!5e0!3m2!1sfr!2sfr!4v1" width="100%" height="100%" style="border:0; border-radius:8px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d46456.0!2d5.3698!3d43.2965!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12c9bf4344da2e75%3A0x40819a5fd970220!2sMarseille!5e0!3m2!1sfr!2sfr!4v1" width="100%" height="100%" style="border:0; border-radius:8px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
                 <div style="margin-top: 2rem;">
                     <h3>Nos Coordonnées</h3>
                     <p style="display:flex; align-items:center; gap:10px; margin-bottom:0.8rem;"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="#C5A059" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"/></svg> <span>07 49 03 95 70</span></p>
                     <p style="display:flex; align-items:center; gap:10px; margin-bottom:0.8rem;"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="#C5A059" viewBox="0 0 16 16"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555ZM0 4.697v7.104l5.803-3.558L0 4.697ZM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-1.239-.757ZM16 11.801V4.697l-5.803 3.546L16 11.801Z"/></svg> <span>contact@imacouproprete.fr</span></p>
-                    <p style="display:flex; align-items:center; gap:10px;"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="#C5A059" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> <span>412 Boulevard National, 13003 Marseille</span></p>
+                    <p style="display:flex; align-items:center; gap:10px;"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="#C5A059" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg> <span>Marseille</span></p>
                 </div>
             </div>
         </section>
     </main>
 
     <!-- Footer -->
-    <footer style="background:#1a1a1a; color:#fff; padding:4rem 0 2rem; line-height:1.6; font-size:0.9rem;">
-        <div class="container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:3rem;">
+    <footer style="background:#1a1a1a; color:#fff; padding:4rem 5% 2rem; line-height:1.6; font-size:0.9rem;">
+        <div class="container footer-content-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:3rem; overflow-wrap: break-word; word-wrap: break-word; overflow: hidden; max-width: 100%;">
             <div>
                 <h3 style="color:#C5A059; margin-bottom:1.2rem; font-size:1.1rem; text-transform:uppercase; letter-spacing:1px;">Imacou Service Propreté</h3>
                 <ul style="list-style:none; padding:0; margin:0;">
@@ -460,8 +551,8 @@
                             </svg>
                         </span>
                         <div style="padding-top: 4px;">
-                            <span style="display: block; font-weight: 600; font-size: 1.05rem; margin-bottom: 2px;">412 Boulevard National</span>
-                            <span style="color: #aaa; font-size: 0.95rem;">13003 Marseille</span>
+                            <span style="display: block; font-weight: 600; font-size: 1.05rem; margin-bottom: 2px;">Marseille</span>
+                            <span style="color: #aaa; font-size: 0.95rem;">France</span>
                         </div>
                     </li>
                     <li style="display: flex; align-items: center; gap: 15px;">
@@ -494,7 +585,7 @@
         </div>
         <div class="container" style="text-align:center; margin-top:3rem; padding-top:2rem; border-top:1px solid #333; color:#777; display: flex; flex-direction: column; gap: 10px; align-items: center;">
             <div>&copy; 2026 Imacou Service Propreté - Tous droits réservés.</div>
-            <div><a href="mentions-legales.html" style="color: #C5A059; text-decoration: none; font-weight: 500;">Mentions Légales & Politique de Confidentialité</a></div>
+            <div><a href="mentions-legales" style="color: #C5A059; text-decoration: none; font-weight: 500;">Mentions Légales & Politique de Confidentialité</a></div>
         </div>
     </footer>
 
@@ -509,6 +600,19 @@
         </svg>
     </a>
 
+
+    <!-- Mobile Menu Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const nav = document.querySelector('nav');
+            if (menuToggle && nav) {
+                menuToggle.addEventListener('click', () => {
+                    nav.classList.toggle('active');
+                });
+            }
+        });
+    </script>
 </body>
 
 </html>
